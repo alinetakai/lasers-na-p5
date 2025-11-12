@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulação de Lasers</title>
+    <!-- Importa a biblioteca p5.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  </head>
+
+  <body style="margin: 0; background-color: #000;">
+    <script>
+      let gameState = "start";
+      let laserTop, laserBottom;
+      let laserSpeed = 6;
+
+      function setup() {
+        createCanvas(600, 400);
+
+        // Cria os lasers iniciais
+        laserTop = createLaser(width, 100, -laserSpeed); // indo pra esquerda
+        laserBottom = createLaser(0, 300, laserSpeed);   // indo pra direita
+      }
+
+      function draw() {
+        background(20);
+
+        if (gameState === "start") {
+          // Tela inicial
+          fill(255);
+          textAlign(CENTER, CENTER);
+          textSize(24);
+          text("🚀 Pressione ESPAÇO para começar 🚀", width / 2, height / 2);
+        }
+
+        if (gameState === "play") {
+          // Fundo do jogo
+          background(10);
+
+          // Atualiza e desenha lasers
+          fill(255, 0, 0);
+          updateLaser(laserTop);
+          updateLaser(laserBottom);
+        }
+      }
+
+      // Detecta tecla pressionada
+      function keyPressed() {
+        if (key === ' ') {
+          gameState = "play";
+        }
+      }
+
+      // Cria um novo laser
+      function createLaser(x, y, speedX) {
+        return {
+          x: x,
+          y: y,
+          speedX: speedX,
+          width: 50,
+          height: 6,
+        };
+      }
+
+      // Atualiza posição e redesenha o laser
+      function updateLaser(laser) {
+        // Mover
+        laser.x += laser.speedX;
+
+        // Desenhar (retângulo representando o laser)
+        rect(laser.x, laser.y, laser.width, laser.height);
+
+        // Se o laser sair da tela, reaparece do lado oposto
+        if (laser.speedX < 0 && laser.x + laser.width < 0) {
+          // Saiu à esquerda → reinicia no lado direito
+          laser.x = width;
+        } else if (laser.speedX > 0 && laser.x > width) {
+          // Saiu à direita → reinicia no lado esquerdo
+          laser.x = 0 - laser.width;
+        }
+      }
+    </script>
+  </body>
+</html>
